@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+/* next-themes toggles the `.dark` class on <html>, so the dark variant
+   keys off that class rather than the OS media query. */
+@custom-variant dark (&:is(.dark *));
+
+/* ────────────────────────────────────────────────────────────
+   LIGHT THEME — clean, Stripe/Apple-leaning. Not an inversion of dark;
+   designed on its own with a soft off-white ground and ink-slate text.
+   ──────────────────────────────────────────────────────────── */
+:root {
+  --background: 251 251 253; /* #FBFBFD */
+  --surface: 255 255 255; /* #FFFFFF */
+  --surface-2: 245 245 250; /* #F5F5FA */
+  --foreground: 15 23 42; /* #0F172A */
+  --muted: 100 116 139; /* #64748B */
+  --muted-foreground: 71 85 105; /* #475569 */
+  --border: 15 23 42; /* used at low alpha via /8 etc. */
+  --primary: 108 99 255; /* #6C63FF */
+  --primary-foreground: 255 255 255;
+  --accent: 139 92 246; /* #8B5CF6 */
+  --secondary: 168 85 247; /* #A855F7 */
+  --ring: 108 99 255;
+
+  --glass: 255 255 255;
+  --glass-alpha: 0.7;
+  --grid: 15 23 42; /* dot-grid ink, used at very low alpha */
+}
+
+/* ────────────────────────────────────────────────────────────
+   DARK THEME — Linear/Raycast near-black with a faint violet cast.
+   ──────────────────────────────────────────────────────────── */
+.dark {
+  --background: 10 10 15; /* #0A0A0F */
+  --surface: 19 19 32; /* #131320 */
+  --surface-2: 26 26 42; /* #1A1A2A */
+  --foreground: 245 245 250; /* #F5F5FA */
+  --muted: 139 139 158; /* #8B8B9E */
+  --muted-foreground: 168 168 186;
+  --border: 255 255 255;
+  --primary: 124 116 255; /* slightly brighter violet for dark contrast */
+  --primary-foreground: 255 255 255;
+  --accent: 139 92 246; /* #8B5CF6 */
+  --secondary: 168 85 247; /* #A855F7 */
+  --ring: 124 116 255;
+
+  --glass: 19 19 32;
+  --glass-alpha: 0.55;
+  --grid: 255 255 255;
+}
+
+/* Map CSS variables to Tailwind color utilities (bg-background, text-foreground …). */
+@theme inline {
+  --color-background: rgb(var(--background));
+  --color-surface: rgb(var(--surface));
+  --color-surface-2: rgb(var(--surface-2));
+  --color-foreground: rgb(var(--foreground));
+  --color-muted: rgb(var(--muted));
+  --color-muted-foreground: rgb(var(--muted-foreground));
+  --color-border: rgb(var(--border));
+  --color-primary: rgb(var(--primary));
+  --color-primary-foreground: rgb(var(--primary-foreground));
+  --color-accent: rgb(var(--accent));
+  --color-secondary: rgb(var(--secondary));
+  --color-ring: rgb(var(--ring));
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-4xl: 2rem;
+
+  --shadow-glow: 0 0 80px -20px rgb(var(--primary) / 0.45);
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -8px rgb(15 23 42 / 0.12);
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-aurora: aurora 18s ease-in-out infinite;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-3%, 2%, 0) scale(0.96);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ── Base layer ── */
+@layer base {
+  * {
+    border-color: rgb(var(--border) / 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Smooth cross-fade between themes without a jarring flash. */
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+
+  ::selection {
+    background-color: rgb(var(--primary) / 0.25);
+    color: rgb(var(--foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Custom scrollbar — subtle, on-brand. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--muted) / 0.4);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--muted) / 0.6);
+    background-clip: content-box;
+  }
+}
+
+/* ── Reusable utilities ── */
+@utility container-px {
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
+}
+
+/* Glassmorphism surface used by the navbar and cards. */
+@utility glass {
+  background-color: rgb(var(--glass) / var(--glass-alpha));
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border: 1px solid rgb(var(--border) / 0.1);
+}
+
+/* Text with the signature violet gradient. */
+@utility text-gradient {
+  background-image: linear-gradient(
+    120deg,
+    rgb(var(--foreground)),
+    rgb(var(--primary)),
+    rgb(var(--secondary))
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Faint engineering dot-grid backdrop. */
+@utility bg-dot-grid {
+  background-image: radial-gradient(
+    rgb(var(--grid) / 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+/* Custom cursor: hide the native pointer when the JS cursor is active. */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+.has-custom-cursor input,
+.has-custom-cursor textarea,
+.has-custom-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+/* Respect users who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@keyframes floatSlow {
+  0% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-40px) translateX(20px);
+  }
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 18s ease-in-out infinite;
+}
+
+@keyframes meshRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-mesh {
+  animation: meshRotate 80s linear infinite;
+}
