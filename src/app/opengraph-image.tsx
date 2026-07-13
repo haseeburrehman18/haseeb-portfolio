@@ -46,7 +46,7 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: "26px", color: "#A78BFA" }}>
-            // {siteConfig.role.toLowerCase()}
+            {`// ${siteConfig.role.toLowerCase()}`}
           </div>
           <div
             style={{

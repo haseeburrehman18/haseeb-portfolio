@@ -101,7 +101,7 @@ export function Education() {
           className="lg:col-span-2"
         >
           <motion.p variants={fadeUp} className="mb-4 font-mono text-sm text-muted">
-            // certifications
+            {"// certifications"}
           </motion.p>
           <div className="space-y-4">
             {certifications.map((cert) => (

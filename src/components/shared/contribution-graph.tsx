@@ -25,7 +25,7 @@ export function ContributionGraph({ weeks, total }: ContributionGraphProps) {
           <span className="font-semibold text-foreground">{total.toLocaleString()}</span>{" "}
           contributions in the last year
         </p>
-        <span className="hidden font-mono text-xs text-muted sm:inline">// activity</span>
+        <span className="hidden font-mono text-xs text-muted sm:inline">{"// activity"}</span>
       </div>
 
       <div className="mt-4 overflow-x-auto pb-1">

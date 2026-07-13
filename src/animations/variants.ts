@@ -1,7 +1,7 @@
-import type { Variants, Transition } from "framer-motion";
+import type { Variants } from "framer-motion";
 
 /** A soft, expensive-feeling easing curve used throughout. */
-export const easeOutExpo: Transition["ease"] = [0.16, 1, 0.3, 1];
+export const easeOutExpo: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },

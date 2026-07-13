@@ -170,7 +170,7 @@ export function Projects() {
 
       {results.length === 0 && (
         <div className="mt-10 rounded-4xl border border-dashed border-border/15 p-12 text-center">
-          <p className="font-mono text-sm text-muted">// no matches</p>
+          <p className="font-mono text-sm text-muted">{"// no matches"}</p>
           <p className="mt-2 text-muted-foreground">
             Nothing for “{query}”. Try a different term or clear the filter.
           </p>
@@ -194,7 +194,7 @@ export function Projects() {
               {active.description}
             </p>
 
-            <p className="mt-6 font-mono text-xs text-muted">// what it does</p>
+            <p className="mt-6 font-mono text-xs text-muted">{"// what it does"}</p>
             <ul className="mt-3 space-y-2.5">
               {active.features.map((f, i) => (
                 <li key={i} className="flex gap-3 text-sm leading-relaxed text-foreground/90">
@@ -204,7 +204,7 @@ export function Projects() {
               ))}
             </ul>
 
-            <p className="mt-6 font-mono text-xs text-muted">// built with</p>
+            <p className="mt-6 font-mono text-xs text-muted">{"// built with"}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {active.stack.map((tech) => (
                 <span

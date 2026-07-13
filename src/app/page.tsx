@@ -5,10 +5,9 @@ import { About } from "@/sections/about";
 import { Skills } from "@/sections/skills";
 import { Experience } from "@/sections/experience";
 import { Projects } from "@/sections/projects";
-import { GitHubSection } from "@/sections/github";
 import { Education } from "@/sections/education";
 import { Contact } from "@/sections/contact";
-
+    
 export default function Home() {
   return (
     <>

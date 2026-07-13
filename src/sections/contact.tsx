@@ -55,7 +55,7 @@ export function Contact() {
       }
       setStatus("success");
       reset();
-    } catch (err) {
+    } catch {
       window.location.href = buildMailto(values);
       setStatus("success");
       reset();

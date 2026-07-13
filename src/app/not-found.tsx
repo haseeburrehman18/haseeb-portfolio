@@ -12,7 +12,7 @@ export default function NotFound() {
       <div className="bg-dot-grid absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
       <div className="absolute left-1/2 top-1/3 -z-10 size-[36rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgb(var(--primary)/0.25),transparent_60%)] blur-3xl" />
 
-      <p className="font-mono text-sm text-primary">// 404</p>
+      <p className="font-mono text-sm text-primary">{"// 404"}</p>
       <h1 className="mt-4 text-7xl font-semibold tracking-tight sm:text-8xl">
         <span className="text-gradient">Lost the thread</span>
       </h1>

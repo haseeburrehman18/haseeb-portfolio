@@ -41,7 +41,7 @@ export function MobileNav({ open, activeId, onClose }: MobileNavProps) {
             className="glass absolute right-0 top-0 flex h-full w-[82%] max-w-sm flex-col p-6"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-sm text-muted">// menu</span>
+              <span className="font-mono text-sm text-muted">{"// menu"}</span>
               <Button
                 variant="ghost"
                 size="icon"
