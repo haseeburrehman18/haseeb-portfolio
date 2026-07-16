@@ -44,10 +44,10 @@ export function Contact() {
   const onSubmit = async (values: ContactInput) => {
     setErrorMsg("");
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("https://formspree.io/f/mgogaelj", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({email:values.email,message:values.message}),
       });
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { error?: string };
